@@ -7,7 +7,7 @@
 // file watches, ws feeds), not one-shot "wait until done".
 
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
-import { Type } from "@earendil-works/pi-ai";
+import { Type } from "typebox";
 import type { BackgroundRegistry } from "../state.ts";
 import {
   MONITOR_DEFAULT_TIMEOUT_MS,

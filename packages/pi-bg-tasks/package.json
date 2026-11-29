@@ -48,12 +48,12 @@
     }
   },
   "devDependencies": {
-    "@casualjim/pi-heimdall": "^0.3.25",
-    "@earendil-works/pi-agent-core": "^1.4.0",
-    "@earendil-works/pi-ai": "^1.4.0",
-    "@earendil-works/pi-coding-agent": "^1.4.0",
-    "@types/node": "26.6.6",
-    "typebox": "^1.4.3",
+    "@casualjim/pi-heimdall": "^0.3.33",
+    "@earendil-works/pi-agent-core": "^1.7.0",
+    "@earendil-works/pi-ai": "^1.7.0",
+    "@earendil-works/pi-coding-agent": "^1.7.0",
+    "@types/node": "26.6.11",
+    "typebox": "^1.4.7",
     "typescript": "7.0.2"
   }
 }

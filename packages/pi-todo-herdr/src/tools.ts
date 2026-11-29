@@ -1,4 +1,3 @@
-import { StringEnum } from "@earendil-works/pi-ai";
 import type { ExtensionAPI, ExtensionContext, Theme } from "@earendil-works/pi-coding-agent";
 import { Text } from "@earendil-works/pi-tui";
 import { Type, type Static, type TSchema } from "typebox";
@@ -8,12 +7,12 @@ import type { AddTaskDraft, Task, TaskPatch, TaskToolDetails } from "./types.ts"
 import { TaskValidationError } from "./types.ts";
 import { renderToolResult } from "./ui.ts";
 
-const TaskStatusSchema = StringEnum(["pending", "in-progress", "blocked", "done"] as const, {
+const TaskStatusSchema = Type.Enum(["pending", "in-progress", "blocked", "done"], {
   description: "Task status.",
 });
 
-const SetTaskModeSchema = StringEnum(["append", "replace"] as const);
-const RemovalReasonSchema = StringEnum(["mistaken", "duplicate", "canceled"] as const);
+const SetTaskModeSchema = Type.Enum(["append", "replace"]);
+const RemovalReasonSchema = Type.Enum(["mistaken", "duplicate", "canceled"]);
 
 /**
  * Cloud Code Assist accepts inline tool schemas, but its Gemini bridge cannot
@@ -26,12 +25,12 @@ const RemovalReasonSchema = StringEnum(["mistaken", "duplicate", "canceled"] as 
  * level. Guarded by tests/schema-depth.test.ts.
  */
 const OPEN_TASK_NODE_SCHEMA = Type.Object(
-	{
-		name: Type.Optional(Type.String({ minLength: 1 })),
-	},
-	{
-		description: "A deeper nested task node. It may contain the same task fields, including children.",
-	},
+  {
+    name: Type.Optional(Type.String({ minLength: 1 })),
+  },
+  {
+    description: "A deeper nested task node. It may contain the same task fields, including children.",
+  },
 );
 
 // ponytail: depth 1 keeps the serialized schema at 7 levels (worst case, with

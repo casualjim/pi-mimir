@@ -8,7 +8,7 @@
 // file-fd spawn backend plus the per-job AbortController + stall watcher.
 
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
-import { Type } from "@earendil-works/pi-ai";
+import { Type } from "typebox";
 import { appendFileSync } from "node:fs";
 import type { BackgroundRegistry } from "../state.ts";
 import { isTerminalStatus, type UiContext } from "../types.ts";

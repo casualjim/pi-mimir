@@ -20,7 +20,7 @@
  *   - kubectl-secret-guard, sops-secret-guard
  */
 
-import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
+import { createBashToolDefinition, type ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import type { HeimdallConfig } from "../lib/types.js";
 import {
  OPT_OUT_GUARD_IDS,
@@ -41,19 +41,16 @@ import {
 } from "../lib/guards/sandbox-guard.js";
 
 async function loadOmpBashRenderer(): Promise<OmpBashRenderer | undefined> {
- // omp-only subpath: under omp `@earendil-works/pi-tui` remaps to the bundled
- // `@oh-my-pi/pi-tui`, which exports `toolRenderers.bash` — the host's own
- // bash transcript renderer. Pi's published pi-tui has no `./tools` subpath,
- // so a static import fails the Pi host; this is why dynamic is required.
+ // omp 19 removed `@earendil-works/pi-tui/tools` (and refuses any import of that
+ // package). The host's own bash renderers now ship on the definition returned
+ // by `createBashToolDefinition`, which omp remaps to its bundled copy.
  try {
-  const tools = (await import("@earendil-works/pi-tui/tools")) as {
-   toolRenderers?: Record<string, { renderCall: unknown; renderResult: unknown }>;
-  };
-  const bash = tools.toolRenderers?.bash;
-  if (!bash || typeof bash.renderCall !== "function" || typeof bash.renderResult !== "function") {
+  const hostBash = createBashToolDefinition(process.cwd());
+  if (typeof hostBash.renderCall !== "function" || typeof hostBash.renderResult !== "function") {
    return undefined;
   }
-  return bash as unknown as OmpBashRenderer;
+  // Unchecked: the host types these for bash params; the guard registers them on its own definition.
+  return { renderCall: hostBash.renderCall, renderResult: hostBash.renderResult } as unknown as OmpBashRenderer;
  } catch {
   return undefined;
  }
