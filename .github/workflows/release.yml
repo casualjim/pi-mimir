@@ -77,8 +77,10 @@ jobs:
 
       - name: Determine bump level
         id: bump
+        env:
+          COMMIT_MSG: ${{ github.event.head_commit.message || '' }}
         run: |
-          if echo "${{ github.event.head_commit.message || '' }}" | grep -q '\[minor\]'; then
+          if printf '%s' "$COMMIT_MSG" | grep -q '\[minor\]'; then
             echo "level=minor" >> "$GITHUB_OUTPUT"
           else
             echo "level=patch" >> "$GITHUB_OUTPUT"
