@@ -155,6 +155,13 @@ assert.equal(resolvePstackConfigFile("pi", {}), join(homedir(), ".pi", "agent", 
   assert.ok(injected, "guard-disabled note injected");
   assert.ok(injected.systemPrompt.startsWith("base\n\n"), "note appended to the existing system prompt");
   assert.match(injected.systemPrompt, /confirmation guard is disabled/);
+  const sections: Record<string, string> = {};
+  const structured = (inject as (event: unknown, ctx: { hasUI: boolean }) => unknown)(
+   { systemPrompt: "base", systemPromptOptions: { sections } },
+   interactive,
+  );
+  assert.equal(structured, undefined, "structured prompts are patched, not replaced");
+  assert.match(sections.pstack ?? "", /confirmation guard is disabled/);
  } finally {
   if (previous === undefined) delete process.env.PI_CODING_AGENT_DIR;
   else process.env.PI_CODING_AGENT_DIR = previous;
