@@ -4,6 +4,7 @@ redactions = ["*_TOKEN", "*_SECRET", "*_KEY", "*_PASSWORD"]
 biome = "latest"
 fnox = "latest"
 java = "temurin-21"
+lean = "4.34.1"
 node = "24"
 pnpm = "latest"
 
@@ -22,9 +23,13 @@ curl -Lf --create-dirs -o .tools/tla2tools.jar \
 outputs = [".tools/tla2tools.jar"]
 
 [tasks.test]
-description = "Fetch TLA+ tools, then run the workspace test suite"
+description = "Fetch TLA+ tools and Lean, then run the workspace test suite"
 depends = ["tla2tools"]
-run = "pnpm test"
+run = """
+set -euo pipefail
+export LEAN_SYSROOT="$(dirname "$(dirname "$(mise which lean)")")"
+pnpm test
+"""
 
 [tasks."test:integration"]
 description = "Build and run Docker-backed real Pi integration tests"

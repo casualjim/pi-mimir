@@ -35,10 +35,12 @@ jobs:
           distribution: temurin
           java-version: "21"
 
+      - name: Setup mise
+        uses: jdx/mise-action@v5
+        id: mise
+
       - name: Fetch TLA+ tools
-        run: |
-          curl -Lf --create-dirs -o .tools/tla2tools.jar \
-            https://github.com/tlaplus/tlaplus/releases/download/v1.7.4/tla2tools.jar
+        run: mise run tla2tools
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
@@ -47,7 +49,7 @@ jobs:
         run: pnpm typecheck
 
       - name: Test packages
-        run: pnpm test
+        run: mise run test
         env:
           TLA2TOOLS: ${{ github.workspace }}/.tools/tla2tools.jar
 
