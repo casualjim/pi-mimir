@@ -71,7 +71,11 @@ export default function(pi: ExtensionAPI) {
         "The pstack external-action confirmation guard is disabled by config. Run recognized external commands (pushes, pull-request updates, merges, deployments) without asking. Still pause for irreversible writes: force-pushes to shared branches, deployments, data deletion, and customer messages.",
       );
     if (sections.length === 0) return;
-    return { systemPrompt: `${event.systemPrompt}\n\n${sections.join("\n\n")}` };
+    // A structured section lets Pi append a patch instead of replacing the prompt,
+    // which keeps the provider's prompt cache and inline tool changes.
+    const structured = event.systemPromptOptions?.sections;
+    if (structured) structured.pstack = sections.join("\n\n");
+    else return { systemPrompt: `${event.systemPrompt}\n\n${sections.join("\n\n")}` };
   });
 
   if (confirmExternalActions)
