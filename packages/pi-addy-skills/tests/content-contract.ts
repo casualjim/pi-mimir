@@ -102,15 +102,15 @@ const promptFiles = readdirSync(promptsRoot).sort();
 assert.deepEqual(
   promptFiles,
   [
-    "as:build.md",
-    "as:code-simplify.md",
-    "as:constraints.md",
-    "as:plan.md",
-    "as:review.md",
-    "as:ship.md",
-    "as:spec.md",
-    "as:test.md",
-    "as:webperf.md",
+    "as-build.md",
+    "as-code-simplify.md",
+    "as-constraints.md",
+    "as-plan.md",
+    "as-review.md",
+    "as-ship.md",
+    "as-spec.md",
+    "as-test.md",
+    "as-webperf.md",
   ],
   "unexpected prompt set",
 );
@@ -135,10 +135,10 @@ for (const file of promptFiles) {
   }
 }
 
-const ship = readFileSync(path.join(promptsRoot, "as:ship.md"), "utf8");
+const ship = readFileSync(path.join(promptsRoot, "as-ship.md"), "utf8");
 for (const persona of ["code-reviewer", "security-auditor", "test-engineer"])
-  assert.ok(ship.includes(persona), `as:ship fans out to ${persona}`);
-assert.ok(ship.includes("tasks[]"), "as:ship dispatches one parallel task call on omp");
+  assert.ok(ship.includes(persona), `as-ship fans out to ${persona}`);
+assert.ok(ship.includes("tasks[]"), "as-ship dispatches one parallel task call on omp");
 
 // --- root references shipped intact ---
 assert.equal(

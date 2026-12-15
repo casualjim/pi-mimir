@@ -184,5 +184,5 @@ Identify the framework and rendering model (React, Vue, Svelte, Angular, Next.js
 ## Composition
 
 - **Invoke directly when:** the user wants a performance-focused pass on a web application, a specific component, a route, or a live URL.
-- **Invoke via:** the `as:webperf` prompt (dedicated performance audit). On omp, spawn with the `task` tool and `agent: "web-performance-auditor"`; on pi, with pi-herdr-agents' `subagent` tool. Not included in the `as:ship` fan-out — performance audits apply to web applications only, not to utility libraries or CLI tools, so adding it to a global pre-launch fan-out would create noise in non-web projects.
+- **Invoke via:** the `as-webperf` prompt (dedicated performance audit). On omp, spawn with the `task` tool and `agent: "web-performance-auditor"`; on pi, with pi-herdr-agents' `subagent` tool. Not included in the `as-ship` fan-out — performance audits apply to web applications only, not to utility libraries or CLI tools, so adding it to a global pre-launch fan-out would create noise in non-web projects.
 - **Do not invoke from another persona.** If `code-reviewer` flags a performance concern that warrants a deeper pass, surface that recommendation in the report; the user or a prompt initiates the deeper pass. See the bundled `references/orchestration-patterns.md`.

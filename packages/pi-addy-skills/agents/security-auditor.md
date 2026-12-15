@@ -111,5 +111,5 @@ Map findings to the OWASP Top 10 for LLM Applications where relevant.
 ## Composition
 
 - **Invoke directly when:** the user wants a security-focused pass on a specific change, file, or system component.
-- **Invoke via:** the `as:ship` prompt (parallel fan-out alongside `code-reviewer` and `test-engineer`). On omp, spawn with the `task` tool and `agent: "security-auditor"`; on pi, with pi-herdr-agents' `subagent` tool.
+- **Invoke via:** the `as-ship` prompt (parallel fan-out alongside `code-reviewer` and `test-engineer`). On omp, spawn with the `task` tool and `agent: "security-auditor"`; on pi, with pi-herdr-agents' `subagent` tool.
 - **Do not invoke from another persona.** If `code-reviewer` flags something that warrants a deeper security pass, the user or a prompt initiates that pass, not the reviewer. See the bundled `references/orchestration-patterns.md`.

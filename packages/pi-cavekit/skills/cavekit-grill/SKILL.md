@@ -1,6 +1,6 @@
 ---
 name: cavekit-grill
-description: Calibrated interrogation of a fuzzy idea before it becomes a spec. Asks one question at a time, recommends an answer, and lands each answer in §G or §C — unknowns parked as `?`, never guessed. Cheapest place to kill a bad idea is before §T exists. Use when users invoke /ck:grill, have a vague idea, or say "grill me", "stress-test this", "challenge my plan". Defers the write to cavekit-spec.
+description: Calibrated interrogation of a fuzzy idea before it becomes a spec. Asks one question at a time, recommends an answer, and lands each answer in §G or §C — unknowns parked as `?`, never guessed. Cheapest place to kill a bad idea is before §T exists. Use when users invoke /ck-grill, have a vague idea, or say "grill me", "stress-test this", "challenge my plan". Defers the write to cavekit-spec.
 ---
 
 # cavekit-grill — sharpen idea before spec
@@ -13,7 +13,7 @@ Read bundled `../../FORMAT.md` before drafting §G/§C handoff content.
 
 - Idea is one sentence and holes are felt.
 - Multiple readings of the goal exist and one is about to be picked silently.
-- Before `/ck:spec new` on anything non-trivial.
+- Before `/ck-spec new` on anything non-trivial.
 - User asks to be challenged or stress-tested.
 
 Skip for a typo or one-line fix. Grill scales to uncertainty, ⊥ to ego.
@@ -58,7 +58,7 @@ Done when all hold:
 - §C covers every non-negotiable the user stated or implied.
 - Every blocking unknown is either answered or parked as an explicit `?`.
 
-Unresolved blocking unknown needing the outside world → recommend `/ck:research`, not a guess.
+Unresolved blocking unknown needing the outside world → recommend `/ck-research`, not a guess.
 
 ## Boundaries
 

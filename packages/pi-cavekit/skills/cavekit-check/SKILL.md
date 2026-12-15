@@ -1,11 +1,11 @@
 ---
 name: cavekit-check
-description: Read-only Cavekit drift detector. Use when users invoke /ck:check, ask whether code matches SPEC.md, check invariants, audit interfaces, or inspect §T status evidence.
+description: Read-only Cavekit drift detector. Use when users invoke /ck-check, ask whether code matches SPEC.md, check invariants, audit interfaces, or inspect §T status evidence.
 ---
 
 # cavekit-check — drift detector
 
-Pure diagnostic workflow. Read `SPEC.md`, compare it to code, report evidence. Write nothing. Run after each `/ck:build` and before each ship — drift caught here is a diff; drift caught in prod is a §B.
+Pure diagnostic workflow. Read `SPEC.md`, compare it to code, report evidence. Write nothing. Run after each `/ck-build` and before each ship — drift caught here is a diff; drift caught in prod is a §B.
 
 Read bundled `../../FORMAT.md` before interpreting `SPEC.md` structure and addresses.
 
@@ -72,17 +72,17 @@ T3 STALE: status `x`, no middleware file exists.
 
 ## summary
 2 violate. 1 missing. 1 stale. 1 unverifiable.
-next: /ck:spec bug: <cause>, /ck:build <task>, or amend spec.
+next: /ck-spec bug: <cause>, /ck-build <task>, or amend spec.
 ```
 
 ## Remedy hints only
 
 End with one-line hints:
 
-- VIOLATE / DRIFT → use `/ck:spec bug: <cause>` or fix code.
-- MISSING → use `/ck:build §T.n` if a task exists; otherwise `/ck:spec amend §T`.
-- STALE → use `/ck:spec amend §T` to uncheck or revise.
-- EXTRA → document with `/ck:spec amend §I` or remove code.
+- VIOLATE / DRIFT → use `/ck-spec bug: <cause>` or fix code.
+- MISSING → use `/ck-build §T.n` if a task exists; otherwise `/ck-spec amend §T`.
+- STALE → use `/ck-spec amend §T` to uncheck or revise.
+- EXTRA → document with `/ck-spec amend §I` or remove code.
 
 ## Boundaries
 

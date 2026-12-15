@@ -1,6 +1,6 @@
 ---
 name: cavekit-research
-description: Gather external knowledge the spec needs and distill it into §R — the durable research log — so build grounds in facts instead of hallucinating library behavior. Each finding cites a source; unsourced claims are flagged, never written as fact. Use when users invoke /ck:research, a spec decision hinges on a lib/API/best practice, or they say "research this", "what's the best lib for…". Defers the §R write to cavekit-spec.
+description: Gather external knowledge the spec needs and distill it into §R — the durable research log — so build grounds in facts instead of hallucinating library behavior. Each finding cites a source; unsourced claims are flagged, never written as fact. Use when users invoke /ck-research, a spec decision hinges on a lib/API/best practice, or they say "research this", "what's the best lib for…". Defers the §R write to cavekit-spec.
 ---
 
 # cavekit-research — external knowledge → §R
@@ -14,7 +14,7 @@ Read bundled `../../FORMAT.md` before drafting §R rows (section `id|topic|findi
 - A §C/§I/§V decision hinges on a lib, API, version, or pattern that is uncertain.
 - About to assume how an external dependency behaves.
 - The idea touches a domain with real prior art (auth, payments, crypto, rate-limit).
-- `/ck:grill` parked a `?` that the outside world must answer.
+- `/ck-grill` parked a `?` that the outside world must answer.
 
 Skip when the build touches only code already in the repo. Research scales to the unknown, ⊥ to habit.
 

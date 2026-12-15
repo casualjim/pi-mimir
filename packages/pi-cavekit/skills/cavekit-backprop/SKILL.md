@@ -1,6 +1,6 @@
 ---
 name: cavekit-backprop
-description: Cavekit bug-to-spec protocol. Use on test failures, user bug reports, post-mortems, or /ck:check violations to trace root cause and decide what §B and §V updates should be made through cavekit-spec.
+description: Cavekit bug-to-spec protocol. Use on test failures, user bug reports, post-mortems, or /ck-check violations to trace root cause and decide what §B and §V updates should be made through cavekit-spec.
 ---
 
 # cavekit-backprop — bug → spec memory
@@ -13,10 +13,10 @@ Read bundled `../../FORMAT.md` before drafting §B or §V entries.
 
 ## When to backprop
 
-- `/ck:build` verification fails.
+- `/ck-build` verification fails.
 - User reports a bug.
 - Post-mortem after incident.
-- `/ck:check` flags VIOLATE or DRIFT and root cause is found.
+- `/ck-check` flags VIOLATE or DRIFT and root cause is found.
 
 ## Six steps
 
@@ -65,7 +65,7 @@ New invariant without verification is weak. Propose a test or check that cites t
 
 ### 5. Verify
 
-If implementation work is in scope, fix code and run the targeted test plus appropriate suite. If this skill is being used for analysis only, hand the test/code work back to `/ck:build`.
+If implementation work is in scope, fix code and run the targeted test plus appropriate suite. If this skill is being used for analysis only, hand the test/code work back to `/ck-build`.
 
 ### 6. Log
 
@@ -107,4 +107,4 @@ Every backprop analysis should produce:
 2. proposed §B row;
 3. proposed §V entry when useful;
 4. proposed test/check;
-5. next action: `/ck:spec bug: ...`, `/ck:build ...`, or fix code.
+5. next action: `/ck-spec bug: ...`, `/ck-build ...`, or fix code.

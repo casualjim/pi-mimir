@@ -1,6 +1,6 @@
 ---
 name: cavekit-archive
-description: Archive old project-root SPEC.md content when file exceeds 500 lines. Copies full SPEC.md to .cavekit/archive/ before trimming completed tasks, old bugs, and uncited constraints/interfaces/invariants. Use when users invoke /ck:archive or ask to archive, trim, or compact Cavekit SPEC.md.
+description: Archive old project-root SPEC.md content when file exceeds 500 lines. Copies full SPEC.md to .cavekit/archive/ before trimming completed tasks, old bugs, and uncited constraints/interfaces/invariants. Use when users invoke /ck-archive or ask to archive, trim, or compact Cavekit SPEC.md.
 ---
 
 # cavekit-archive — compact SPEC.md

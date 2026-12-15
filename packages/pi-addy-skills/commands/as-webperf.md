@@ -3,7 +3,7 @@ description: Run a web performance audit via the web-performance-auditor persona
 argument-hint: "[url | path | artifact.json]"
 ---
 
-`as:webperf` targets web applications specifically. Do not use it for utility libraries, CLIs, or server-only code with no browser-facing output.
+`as-webperf` targets web applications specifically. Do not use it for utility libraries, CLIs, or server-only code with no browser-facing output.
 
 ## Determine the mode
 

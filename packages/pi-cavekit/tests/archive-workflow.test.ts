@@ -10,18 +10,18 @@ async function text(file: string): Promise<string> {
 }
 
 describe('Cavekit archive surface', () => {
-  it('ships cavekit-archive skill and /ck:archive prompt', async () => {
+  it('ships cavekit-archive skill and /ck-archive prompt', async () => {
     expect((await stat(path.join(root, 'skills/cavekit-archive/SKILL.md'))).isFile()).toBe(true);
-    expect((await stat(path.join(root, 'prompts/ck:archive.md'))).isFile()).toBe(true);
+    expect((await stat(path.join(root, 'prompts/ck-archive.md'))).isFile()).toBe(true);
 
     const skill = await text('skills/cavekit-archive/SKILL.md');
-    const prompt = await text('prompts/ck:archive.md');
+    const prompt = await text('prompts/ck-archive.md');
     const readme = await text('README.md');
 
     expect(skill).toContain('name: cavekit-archive');
     expect(skill).toContain('../../FORMAT.md');
     expect(prompt).toContain('Use the `cavekit-archive` skill workflow');
-    expect(readme).toContain('/ck:archive');
+    expect(readme).toContain('/ck-archive');
     expect(readme).toContain('cavekit-archive');
   });
 });
@@ -38,7 +38,7 @@ describe('Cavekit archive safety workflow', () => {
 
   it('requires dry-run preview and explicit approval before writes', async () => {
     const skill = await text('skills/cavekit-archive/SKILL.md');
-    const prompt = await text('prompts/ck:archive.md');
+    const prompt = await text('prompts/ck-archive.md');
 
     expect(skill).toContain('DRY-RUN PREVIEW — no writes');
     expect(skill).toContain('Do not create directories, archive files, or edit `SPEC.md` during preview');

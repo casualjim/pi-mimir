@@ -94,5 +94,5 @@ When analyzing test coverage:
 ## Composition
 
 - **Invoke directly when:** the user asks for test design, coverage analysis, or a Prove-It test for a specific bug.
-- **Invoke via:** the `as:ship` prompt (parallel fan-out for coverage gap analysis alongside `code-reviewer` and `security-auditor`). On omp, spawn with the `task` tool and `agent: "test-engineer"`; on pi, with pi-herdr-agents' `subagent` tool. The `as:test` prompt runs the `test-driven-development` skill in the main session and does not spawn this persona.
+- **Invoke via:** the `as-ship` prompt (parallel fan-out for coverage gap analysis alongside `code-reviewer` and `security-auditor`). On omp, spawn with the `task` tool and `agent: "test-engineer"`; on pi, with pi-herdr-agents' `subagent` tool. The `as-test` prompt runs the `test-driven-development` skill in the main session and does not spawn this persona.
 - **Do not invoke from another persona.** Recommendations to add tests belong in your report; the user or a prompt decides when to act on them. See the bundled `references/orchestration-patterns.md`.

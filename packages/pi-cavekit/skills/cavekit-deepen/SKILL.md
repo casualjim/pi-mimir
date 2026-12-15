@@ -1,6 +1,6 @@
 ---
 name: cavekit-deepen
-description: Optional design-improvement pass for spare usage budget. Finds the shallowest module the spec touches, researches a deeper design, and proposes refactors that shrink interfaces and hide decisions — behavior held constant, tests green before and after. Proposes §I/§V/§T edits, never silent rewrites. Use when users invoke /ck:deepen, say "deepen this", "improve the design", "this module feels shallow", or "use spare budget on the codebase".
+description: Optional design-improvement pass for spare usage budget. Finds the shallowest module the spec touches, researches a deeper design, and proposes refactors that shrink interfaces and hide decisions — behavior held constant, tests green before and after. Proposes §I/§V/§T edits, never silent rewrites. Use when users invoke /ck-deepen, say "deepen this", "improve the design", "this module feels shallow", or "use spare budget on the codebase".
 ---
 
 # cavekit-deepen — make modules deep
@@ -62,7 +62,7 @@ Hand to `cavekit-spec` to write. Show the before/after interface so the user see
 
 ### 5. Verify behavior held
 
-Refuse to rewrite. Full suite green before starting AND after. A deepening that changes behavior is a feature in disguise — stop, route through `/ck:spec` + `/ck:build`. New interface gets a test proving the old callers still work.
+Refuse to rewrite. Full suite green before starting AND after. A deepening that changes behavior is a feature in disguise — stop, route through `/ck-spec` + `/ck-build`. New interface gets a test proving the old callers still work.
 
 ## When to stop
 

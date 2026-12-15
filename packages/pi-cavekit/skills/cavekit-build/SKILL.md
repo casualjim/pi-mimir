@@ -1,6 +1,6 @@
 ---
 name: cavekit-build
-description: Plan and execute implementation against Cavekit SPEC.md. Use when users invoke /ck:build, ask to build from SPEC.md, implement Cavekit tasks, build the next task, or run a selected §T task.
+description: Plan and execute implementation against Cavekit SPEC.md. Use when users invoke /ck-build, ask to build from SPEC.md, implement Cavekit tasks, build the next task, or run a selected §T task.
 ---
 
 # cavekit-build — implement SPEC.md tasks
@@ -11,7 +11,7 @@ Read bundled `../../FORMAT.md` before parsing task status or spec references. Th
 
 ## Load
 
-1. Read `SPEC.md` from project root. If missing, tell the user to invoke `/ck:spec` first and stop.
+1. Read `SPEC.md` from project root. If missing, tell the user to invoke `/ck-spec` first and stop.
 2. Parse invocation args:
    - `§T.n` or `Tn` → that task only
    - `--next` → lowest-numbered row with status `.` or `~`
@@ -19,7 +19,7 @@ Read bundled `../../FORMAT.md` before parsing task status or spec references. Th
 3. Identify applicable §V invariants and §I interfaces for chosen task(s).
 4. If chosen task cites §V/§I refs not present in current sections, parse archive comments and read referenced `.cavekit/archive/SPEC-*.md` copies to resolve full archived text.
 5. Read §R if present — external facts the build ! honor, ⊥ re-derive or contradict.
-6. High blast radius (shared module, auth, data, money, public §I)? Suggest `/ck:review` first. Trivial & reversible? Skip planning ceremony.
+6. High blast radius (shared module, auth, data, money, public §I)? Suggest `/ck-review` first. Trivial & reversible? Skip planning ceremony.
 5. For any new task/status reasoning, treat IDs as monotonic across current tables, archive comments, and archived `SPEC.md` copies.
 
 ## Plan

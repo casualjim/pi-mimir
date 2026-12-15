@@ -131,14 +131,14 @@ Personas live in `agents/` at the package root. omp discovers them natively as `
 | Messaging live peers | `write agent://<id>` (or `agent://all` to broadcast) | parent relays; children signal via `caller_ping` |
 | Inspecting a live peer | `proc://<id>`, `agent://<id>` | herdr session views |
 
-**The personas in this package work on both.** Spawned by `as:ship`, they report findings to the main session. For an adversarial investigation (worked example below), omp's agent messaging lets live agents challenge each other directly.
+**The personas in this package work on both.** Spawned by `as-ship`, they report findings to the main session. For an adversarial investigation (worked example below), omp's agent messaging lets live agents challenge each other directly.
 
 ### Platform-enforced rules
 
 Two rules in this catalog aren't just convention — both hosts enforce them:
 
 - **Subagents do not spawn further subagents by default** (omp: task agents hold no `task` tool unless declared; pi-herdr: `spawning: false` denies the spawning tools). Anti-pattern B (persona-calls-persona) and Anti-pattern D (deep persona trees) fail by construction.
-- **Sequential turns serialize.** Parallelism exists only inside one batched dispatch — which is why `as:ship` asks for a single `tasks[]` call on omp, or all `subagent` calls in one turn on pi.
+- **Sequential turns serialize.** Parallelism exists only inside one batched dispatch — which is why `as-ship` asks for a single `tasks[]` call on omp, or all `subagent` calls in one turn on pi.
 
 ### Built-in agents to know about
 
@@ -161,11 +161,11 @@ Persona files carry the superset of fields both hosts read: `name` and `descript
 
 ### Worked example: competing-hypothesis debugging
 
-The `as:ship` fan-out produces three independent reports on a known artifact. Some problems instead need investigators that challenge each other — for example an intermittent hang with several plausible causes (a race condition, a slow auth fall-through, a missing index, a silently retrying third-party API). A single agent picks the first plausible theory and stops; independent reports never meet, so nothing rules out the wrong theories.
+The `as-ship` fan-out produces three independent reports on a known artifact. Some problems instead need investigators that challenge each other — for example an intermittent hang with several plausible causes (a race condition, a slow auth fall-through, a missing index, a silently retrying third-party API). A single agent picks the first plausible theory and stops; independent reports never meet, so nothing rules out the wrong theories.
 
 On omp, run this as one `task` call with the three personas (`code-reviewer` on races and blocking calls, `security-auditor` on auth and session handling, `test-engineer` on distinguishing tests and coverage gaps), then drive the adversarial loop from the main session: relay each agent's findings to the others with `write agent://<id>`, or broadcast with `agent://all`, and converge only when two agents agree they can disprove the others'. On pi, the same shape runs through the parent relaying reports between `subagent` runs. When no live-messaging loop is available, fall back to the main session relaying findings verbatim — never paraphrased (Anti-pattern C).
 
-Reach for this only when the agents **need** to challenge each other to produce the right answer; it costs noticeably more than a fan-out. For a production-bound verdict on a known diff use `as:ship`; for one specialist lens use direct persona invocation; for sequential lifecycles use the prompt chain (Pattern 4); for read-heavy research use `scout` (omp) or a research role (pi).
+Reach for this only when the agents **need** to challenge each other to produce the right answer; it costs noticeably more than a fan-out. For a production-bound verdict on a known diff use `as-ship`; for one specialist lens use direct persona invocation; for sequential lifecycles use the prompt chain (Pattern 4); for read-heavy research use `scout` (omp) or a research role (pi).
 
 ---
 

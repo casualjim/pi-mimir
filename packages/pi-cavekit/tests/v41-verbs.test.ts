@@ -17,7 +17,7 @@ describe('Cavekit v4.1 reach-for verbs', () => {
   it('ships a skill and prompt for each new verb', async () => {
     for (const verb of verbs) {
       const skillPath = path.join(skillsRoot, `cavekit-${verb}`, 'SKILL.md');
-      const promptPath = path.join(promptsRoot, `ck:${verb}.md`);
+      const promptPath = path.join(promptsRoot, `ck-${verb}.md`);
       const skill = await readFile(skillPath, 'utf8');
       const prompt = await readFile(promptPath, 'utf8');
 
@@ -60,8 +60,8 @@ describe('Cavekit v4.1 reach-for verbs', () => {
       }
     }
     for (const verb of verbs) {
-      const prompt = await readFile(path.join(promptsRoot, `ck:${verb}.md`), 'utf8');
-      expect(prompt, `ck:${verb} leaks upstream spec path`).not.toContain('skills/spec/SKILL.md');
+      const prompt = await readFile(path.join(promptsRoot, `ck-${verb}.md`), 'utf8');
+      expect(prompt, `ck-${verb} leaks upstream spec path`).not.toContain('skills/spec/SKILL.md');
     }
   });
 
@@ -80,7 +80,7 @@ describe('Cavekit v4.1 reach-for verbs', () => {
     expect(format).toContain('## WRITES — SECTIONED OWNERSHIP');
     expect(format).toContain('## RIGHT-SIZE');
     for (const verb of verbs) {
-      expect(format).toContain(`/ck:${verb}`);
+      expect(format).toContain(`/ck-${verb}`);
     }
   });
 
@@ -90,7 +90,7 @@ describe('Cavekit v4.1 reach-for verbs', () => {
     expect(format).toContain('Copy exact full SPEC.md');
     expect(format).toContain('older than 90 days');
     expect(format).toContain('max(current IDs + archive comment ranges + archived SPEC.md copies)');
-    expect(format).toContain('/ck:archive');
+    expect(format).toContain('/ck-archive');
   });
 
   it('teaches cavekit-spec the sole-mutator INPUTS handoff block (V37)', async () => {
@@ -108,13 +108,13 @@ describe('Cavekit v4.1 reach-for verbs', () => {
     expect(build).toContain('Verification contract');
     expect(build).toContain('EXACT test');
     expect(build).toContain('Read §R if present');
-    expect(build).toContain('/ck:review');
+    expect(build).toContain('/ck-review');
   });
 
   it('documents all nine commands and skills in the README', async () => {
     const readme = await text('README.md');
     for (const verb of verbs) {
-      expect(readme).toContain(`/ck:${verb}`);
+      expect(readme).toContain(`/ck-${verb}`);
       expect(readme).toContain(`cavekit-${verb}`);
     }
     expect(readme).toContain('§R research (optional');

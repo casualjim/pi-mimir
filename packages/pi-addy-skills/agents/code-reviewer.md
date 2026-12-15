@@ -101,5 +101,5 @@ Categorize every finding, using the same severity labels as the `code-review-and
 ## Composition
 
 - **Invoke directly when:** the user asks for a review of a specific change, file, or PR.
-- **Invoke via:** the `as:ship` prompt (parallel fan-out alongside `security-auditor` and `test-engineer`). On omp, spawn with the `task` tool and `agent: "code-reviewer"`; on pi, with pi-herdr-agents' `subagent` tool. The `as:review` prompt runs the `code-review-and-quality` skill in the main session and does not spawn this persona.
+- **Invoke via:** the `as-ship` prompt (parallel fan-out alongside `security-auditor` and `test-engineer`). On omp, spawn with the `task` tool and `agent: "code-reviewer"`; on pi, with pi-herdr-agents' `subagent` tool. The `as-review` prompt runs the `code-review-and-quality` skill in the main session and does not spawn this persona.
 - **Do not invoke from another persona.** If you find yourself wanting to delegate to `security-auditor` or `test-engineer`, surface that as a recommendation in your report instead. Orchestration belongs to the prompts, not personas. See the bundled `references/orchestration-patterns.md`.

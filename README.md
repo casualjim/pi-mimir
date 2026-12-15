@@ -42,9 +42,9 @@ All packages are also compatible with [omp](https://omp.sh): install with `omp p
 `@casualjim/pi-cavekit` provides:
 
 ```text
-/ck:spec
-/ck:build
-/ck:check
+/ck-spec
+/ck-build
+/ck-check
 ```
 
 It uses project-root `SPEC.md` as the durable spec artifact and bundles `FORMAT.md` as reference material.

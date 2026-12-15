@@ -1,6 +1,6 @@
 ---
 name: cavekit-spec
-description: Create, distill, amend, or backprop bugs into project-root SPEC.md using Cavekit FORMAT.md. Use when users invoke /ck:spec, ask to write a Cavekit spec, amend §G/§C/§I/§V/§T/§B, distill a spec from code, or record a bug via backprop.
+description: Create, distill, amend, or backprop bugs into project-root SPEC.md using Cavekit FORMAT.md. Use when users invoke /ck-spec, ask to write a Cavekit spec, amend §G/§C/§I/§V/§T/§B, distill a spec from code, or record a bug via backprop.
 ---
 
 # cavekit-spec — SPEC.md mutator
@@ -164,6 +164,6 @@ Archived §V/§I refs remain valid cite targets when an archive comment points t
 ## Boundaries
 
 - Do not edit application code from this skill.
-- Do not auto-run `/ck:build` after spec creation.
+- Do not auto-run `/ck-build` after spec creation.
 - Do not commit unless the user explicitly asks in this session.
 - Do not require `pi-caveman`; Cavekit spec encoding is defined by bundled `FORMAT.md`.

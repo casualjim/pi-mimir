@@ -1,6 +1,6 @@
 ---
 name: cavekit-review
-description: Adversarial senior review of the spec before any code is written. Constructs a skeptical reviewer whose authority comes from the codebase, §R research, and live best-practice — then tries to REFUTE the spec, not rubber-stamp it. Every finding cites evidence; unverifiable ones are flagged. Survivors harden §V; the run ends in an explicit go/no-go gate. Use when users invoke /ck:review, say "review the spec", "red-team this", or ask "is this plan sound".
+description: Adversarial senior review of the spec before any code is written. Constructs a skeptical reviewer whose authority comes from the codebase, §R research, and live best-practice — then tries to REFUTE the spec, not rubber-stamp it. Every finding cites evidence; unverifiable ones are flagged. Survivors harden §V; the run ends in an explicit go/no-go gate. Use when users invoke /ck-review, say "review the spec", "red-team this", or ask "is this plan sound".
 ---
 
 # cavekit-review — refute the spec before build
@@ -11,7 +11,7 @@ Read bundled `../../FORMAT.md` before interpreting §G §C §I §R §V §T.
 
 ## When to review
 
-- Before `/ck:build` on a high-blast-radius change (shared module, auth, data, money, public §I).
+- Before `/ck-build` on a high-blast-radius change (shared module, auth, data, money, public §I).
 - Spec touched §I or §V that other code depends on.
 - Right-sizing says the cost of a wrong build > the cost of one review pass.
 
@@ -61,8 +61,8 @@ No evidence? Down-rank to NOTE and tag `[unverified]`. ⊥ inflate a hunch to BL
 ## review verdict
 BLOCK: 1 — §I.api shape ≠ caller src/client.ts:40. fix §I before build.
 HARDEN: 2 — drafted V8 (idempotent refund), V9 (tx around dual write).
-NOTE: 1 — §T4 vague, split before /ck:build.
-gate: NO-GO until BLOCK cleared. then /ck:build §T after cavekit-spec writes V8,V9.
+NOTE: 1 — §T4 vague, split before /ck-build.
+gate: NO-GO until BLOCK cleared. then /ck-build §T after cavekit-spec writes V8,V9.
 ```
 
 GO or NO-GO, never a shrug. Review is the checkpoint that stops a confident wrong build.

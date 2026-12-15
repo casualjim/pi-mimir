@@ -8,7 +8,7 @@ const skillsRoot = path.join(root, 'skills');
 const promptsRoot = path.join(root, 'prompts');
 
 const requiredSkills = ['cavekit-spec', 'cavekit-build', 'cavekit-check', 'cavekit-archive', 'cavekit-backprop', 'cavekit-grill', 'cavekit-research', 'cavekit-review', 'cavekit-deepen'];
-const requiredPrompts = ['ck:spec.md', 'ck:build.md', 'ck:check.md', 'ck:archive.md', 'ck:grill.md', 'ck:research.md', 'ck:review.md', 'ck:deepen.md'];
+const requiredPrompts = ['ck-spec.md', 'ck-build.md', 'ck-check.md', 'ck-archive.md', 'ck-grill.md', 'ck-research.md', 'ck-review.md', 'ck-deepen.md'];
 
 function parseFrontmatter(markdown: string): Record<string, string> {
   const match = markdown.match(/^---\n([\s\S]*?)\n---/);
@@ -96,14 +96,14 @@ describe('Cavekit skill files', () => {
       expect(markdown, skill).toContain('../../FORMAT.md#user-decisions');
     }
     for (const prompt of ['build', 'grill', 'review', 'spec']) {
-      const markdown = await readFile(path.join(promptsRoot, `ck:${prompt}.md`), 'utf8');
+      const markdown = await readFile(path.join(promptsRoot, `ck-${prompt}.md`), 'utf8');
       expect(markdown, prompt).toContain('../FORMAT.md#user-decisions');
     }
   });
 });
 
 describe('Cavekit prompt templates', () => {
-  it('preserves /ck:* command names through colon filenames', async () => {
+  it('ships one prompt file per command under colon-free file names', async () => {
     const files = await readdir(promptsRoot);
     expect(files.sort()).toEqual([...requiredPrompts].sort());
   });
@@ -112,7 +112,7 @@ describe('Cavekit prompt templates', () => {
     for (const prompt of requiredPrompts) {
       const markdown = await readFile(path.join(promptsRoot, prompt), 'utf8');
       const frontmatter = parseFrontmatter(markdown);
-      const expectedSkill = prompt.replace(/^ck:/, 'cavekit-').replace(/\.md$/, '');
+      const expectedSkill = prompt.replace(/^ck-/, 'cavekit-').replace(/\.md$/, '');
 
       expect(frontmatter.description, `${prompt} description`).toBeTruthy();
       expect(frontmatter['argument-hint'], `${prompt} argument hint`).toBeTruthy();
@@ -120,8 +120,8 @@ describe('Cavekit prompt templates', () => {
     }
   });
 
-  it('tells /ck:build to share the plan before asking a concise decision question', async () => {
-    const markdown = await readFile(path.join(promptsRoot, 'ck:build.md'), 'utf8');
+  it('tells /ck-build to share the plan before asking a concise decision question', async () => {
+    const markdown = await readFile(path.join(promptsRoot, 'ck-build.md'), 'utf8');
 
     expect(markdown).toContain('Before asking for approval, share the full plan in normal assistant text');
     expect(markdown).toContain('selected tasks, cited §V/§I, files to edit/create, tests, verification commands');
@@ -129,8 +129,8 @@ describe('Cavekit prompt templates', () => {
     expect(markdown).toContain('Do not put the plan in the question field, option descriptions, or previews');
   });
 
-  it('keeps /ck:spec question guidance focused on spec context and diffs', async () => {
-    const markdown = await readFile(path.join(promptsRoot, 'ck:spec.md'), 'utf8');
+  it('keeps /ck-spec question guidance focused on spec context and diffs', async () => {
+    const markdown = await readFile(path.join(promptsRoot, 'ck-spec.md'), 'utf8');
 
     expect(markdown).toContain('first share relevant context, proposed SPEC.md text or diff, tradeoffs, and recommendation');
     expect(markdown).toContain('../FORMAT.md#user-decisions');
