@@ -1,7 +1,7 @@
 {
   "name": "@casualjim/pi-heimdall",
-  "version": "0.3.36",
-  "description": "Guardian extension for pi — security guards that block accidental secret exposure, enforce command policies, protect .env files, and sandbox bash commands",
+  "version": "0.3.37",
+  "description": "Guardian extension for pi \u2014 security guards that block accidental secret exposure, enforce command policies, protect .env files, and sandbox bash commands",
   "keywords": [
     "pi-package",
     "pi-extension",
