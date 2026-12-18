@@ -96,6 +96,18 @@ export interface SandboxLaunchResult {
 	policyJson: string;
 }
 
+// Pi can load the companion extension through a separate module loader.
+const sessionSandboxesKey = Symbol.for("pi-heimdall.session-sandboxes");
+const globals = globalThis as {
+	[sessionSandboxesKey]?: Map<string, () => NormalizedSandboxConfig | null>;
+};
+const sessionSandboxes = globals[sessionSandboxesKey] ??= new Map();
+
+export function setSessionSandbox(sessionId: string, config?: () => NormalizedSandboxConfig | null): void {
+	if (config) sessionSandboxes.set(sessionId, config);
+	else sessionSandboxes.delete(sessionId);
+}
+
 export async function launchSandboxProcess(
 	config: NormalizedSandboxConfig,
 	command: string,

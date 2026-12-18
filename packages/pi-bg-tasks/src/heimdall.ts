@@ -73,6 +73,8 @@ let config: HeimdallConfig | null = null;
 let disabledSet = new Set<string>();
 let preflightState: HeimdallPreflightState = EMPTY_PREFLIGHT;
 let sandbox: NormalizedSandboxConfig | null = null;
+let sessionId: string | undefined;
+const sessionSandboxesKey = Symbol.for("pi-heimdall.session-sandboxes");
 
 /** Import the heimdall library once. Returns false when the package is not
  * installed — the caller falls back to unsandboxed spawns. */
@@ -107,7 +109,8 @@ export async function initHeimdall(): Promise<boolean> {
  * set, preflight state, and the normalized sandbox config (honoring
  * --no-sandbox, which the heimdall extension owns as a flag).
  */
-export async function refreshHeimdallSession(cwd: string, noSandbox: boolean): Promise<void> {
+export async function refreshHeimdallSession(cwd: string, noSandbox: boolean, id?: string): Promise<void> {
+ sessionId = id;
  sandbox = null;
  if (!configMod || !preflightMod || !sandboxConfigMod) return;
 
@@ -128,7 +131,15 @@ export async function refreshHeimdallSession(cwd: string, noSandbox: boolean): P
 
 /** True when shell spawns must route through the heimdall sandbox. */
 export function sandboxActive(): boolean {
- return sandbox !== null;
+ return currentSandbox() !== null;
+}
+
+function currentSandbox(): NormalizedSandboxConfig | null {
+ const globals = globalThis as {
+  [sessionSandboxesKey]?: Map<string, () => NormalizedSandboxConfig | null>;
+ };
+ const shared = sessionId ? globals[sessionSandboxesKey]?.get(sessionId)?.() : undefined;
+ return shared === undefined ? sandbox : shared;
 }
 
 /**
@@ -138,7 +149,7 @@ export function sandboxActive(): boolean {
  * heimdall's event-based guards.
  */
 export function preflightCommand(command: string): string | null {
- if (!sandbox || !preflightMod) return null;
+ if (!sandboxActive() || !preflightMod) return null;
  const cfg = config;
  if (!cfg) return null;
  return preflightMod.getBackgroundCommandBlockReason(command, cfg, disabledSet, preflightState);
@@ -164,7 +175,7 @@ export async function spawnSandboxedWithFileOutput(args: {
  logPath: string;
  errPath?: string;
 }): Promise<SpawnResult> {
- const activeSandbox = sandbox;
+ const activeSandbox = currentSandbox();
  const runtime = runtimeMod;
  if (!activeSandbox || !runtime) {
   throw new Error("heimdall sandbox is not active");

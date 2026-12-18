@@ -88,8 +88,7 @@ export interface SubagentSessionPolicyV2 {
 }
 
 export type SubagentSessionPolicy =
-	| SubagentSessionPolicyV1
-	| SubagentSessionPolicyV2;
+	SubagentSessionPolicyV1 | SubagentSessionPolicyV2;
 
 export interface PersistentTaskEvent {
 	version: 1;
@@ -699,9 +698,7 @@ function readEntries(sessionFile: string): SessionEntry[] {
 }
 
 export type NoProgressClassification =
-	| "blocked-tool"
-	| "truncated-turn"
-	| "generic-no-progress";
+	"blocked-tool" | "truncated-turn" | "generic-no-progress";
 
 export interface NoProgressSessionTail {
 	classification: NoProgressClassification;

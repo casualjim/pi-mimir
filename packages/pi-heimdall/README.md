@@ -173,9 +173,12 @@ Host-side Pi tools such as `read`, `write`, `edit`, `grep`, `find`, and
 guards for host-tool secret protection, and configure `heimdall-sandbox` for
 commands run through `bash`.
 
-`heimdall-allow` asks before granting access for the session. It prefers the
-omp ask dialog or the first Pi questionnaire the host allows it to call.
-If neither is callable, it uses native confirmation.
+`heimdall-allow` asks before granting access to one file for the session.
+The grant applies to file tools, Bash, and newly started `pi-bg-tasks` jobs.
+Read grants are read-only; write grants allow reading and writing one
+existing file. Use a `heimdall-sandbox` build that supports
+`filesystem.grants` for shell approvals. The tool prefers the omp ask dialog
+or a Pi questionnaire, falling back to native confirmation.
 
 **Requirements:** an installed `heimdall-sandbox` binary. Heimdall first uses
 `sandbox.binaryPath` when set, then `heimdall-sandbox` on `PATH`. If the default

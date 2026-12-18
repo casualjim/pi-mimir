@@ -21,10 +21,10 @@ allowBuilds:
   esbuild: false
   protobufjs: false
 minimumReleaseAgeExclude:
-  - '@casualjim/heimdall-sandbox-darwin-arm64@0.2.6'
-  - '@casualjim/heimdall-sandbox-linux-arm64@0.2.6'
-  - '@casualjim/heimdall-sandbox-linux-x64@0.2.6'
-  - '@casualjim/heimdall-sandbox@0.2.6'
+  - '@casualjim/heimdall-sandbox-darwin-arm64@0.2.6||0.3.2'
+  - '@casualjim/heimdall-sandbox-linux-arm64@0.2.6||0.3.2'
+  - '@casualjim/heimdall-sandbox-linux-x64@0.2.6||0.3.2'
+  - '@casualjim/heimdall-sandbox@0.2.6||0.3.2'
   - '@earendil-works/chord@0.87.1'
   - '@earendil-works/pi-agent-core@0.87.1'
   - '@earendil-works/pi-ai@0.87.1'

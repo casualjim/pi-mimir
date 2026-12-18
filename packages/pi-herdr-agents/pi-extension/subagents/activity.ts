@@ -16,11 +16,7 @@ import {
 
 export type SubagentActivityPhase = "starting" | "active" | "waiting" | "done";
 export type SubagentActivityScope =
-	| "agent"
-	| "turn"
-	| "provider"
-	| "streaming"
-	| "tool";
+	"agent" | "turn" | "provider" | "streaming" | "tool";
 
 export type SubagentActivityEvent =
 	| "session_start"
@@ -70,11 +66,7 @@ export type ActivityReadResult =
 	| { ok: false; reason: "missing" | "invalid" | "wrong-id"; error?: string };
 
 export type SubagentShutdownReason =
-	| "quit"
-	| "reload"
-	| "new"
-	| "resume"
-	| "fork";
+	"quit" | "reload" | "new" | "resume" | "fork";
 
 export interface SubagentActivityRecorder {
 	sessionStart(): void;

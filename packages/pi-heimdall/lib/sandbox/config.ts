@@ -11,12 +11,15 @@ interface LegacyPathsConfig {
 	[key: string]: { mode: string };
 }
 
-function migratePathsToFilesystem(paths: LegacyPathsConfig): SandboxFilesystemPolicy {
+function migratePathsToFilesystem(
+	paths: LegacyPathsConfig,
+): SandboxFilesystemPolicy {
 	const deny: string[] = [];
 	const writable: string[] = [];
 	for (const [path, entry] of Object.entries(paths)) {
 		if (entry.mode === "deny") deny.push(path);
-		else if (entry.mode === "write" || entry.mode === "writable") writable.push(path);
+		else if (entry.mode === "write" || entry.mode === "writable")
+			writable.push(path);
 	}
 	const fs: SandboxFilesystemPolicy = {};
 	if (deny.length > 0) fs.deny = deny;
@@ -32,7 +35,11 @@ export function normalizeSandboxConfig(
 	const sandbox = { ...raw } as SandboxConfig & { paths?: LegacyPathsConfig };
 	const policy: SandboxPolicyFragment = {};
 
-	if (sandbox.paths && typeof sandbox.paths === "object" && !sandbox.filesystem) {
+	if (
+		sandbox.paths &&
+		typeof sandbox.paths === "object" &&
+		!sandbox.filesystem
+	) {
 		sandbox.filesystem = migratePathsToFilesystem(sandbox.paths);
 		delete sandbox.paths;
 
@@ -57,11 +64,12 @@ export function normalizeSandboxConfig(
 		if (sandbox.env.allow !== undefined) policy.env.allow = sandbox.env.allow;
 		if (sandbox.env.deny !== undefined) policy.env.deny = sandbox.env.deny;
 	}
-	if (sandbox.filesystem !== undefined) {
-		policy.filesystem = { ...sandbox.filesystem };
-	} else {
-		policy.filesystem = {};
-	}
+	const { deny, writable, virtual } = sandbox.filesystem ?? {};
+	policy.filesystem = {
+		...(deny !== undefined && { deny }),
+		...(writable !== undefined && { writable }),
+		...(virtual !== undefined && { virtual }),
+	};
 	if (sandbox.sshAgent !== undefined) policy.sshAgent = sandbox.sshAgent;
 	if (sandbox.gpgAgent !== undefined) policy.gpgAgent = sandbox.gpgAgent;
 	if (sandbox.ageAgent !== undefined) policy.ageAgent = sandbox.ageAgent;

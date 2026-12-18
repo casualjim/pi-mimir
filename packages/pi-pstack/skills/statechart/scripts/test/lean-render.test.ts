@@ -6,7 +6,7 @@ import os from "node:os";
 import path from "node:path";
 import { before, test } from "node:test";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { encodeText, renderFlow } from "../lean/backends/mermaid.ts";
 import type { Flow, FlowShape } from "../lean/ir.ts";
 
@@ -38,7 +38,7 @@ const install = (name: string, checkPkg: string, ...packages: string[]) => {
       const req = createRequire(pkgJson);
       req.resolve(checkPkg);
       return req;
-    } catch {}
+    } catch { }
   }
   execFileSync(
     "npm",

@@ -13,11 +13,7 @@ export const MAX_STATUS_LINE_LENGTH = 120;
 export type SubagentStatusKind = "starting" | "active" | "waiting" | "stalled";
 export type SubagentStatusTransition = "stalled" | "recovered" | null;
 export type StatusSnapshotState =
-	| "unseen"
-	| "present"
-	| "missing"
-	| "invalid"
-	| "wrong-id";
+	"unseen" | "present" | "missing" | "invalid" | "wrong-id";
 export type StatusActivityPhase = "starting" | "active" | "waiting" | "done";
 
 export interface StatusConfig {

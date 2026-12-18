@@ -50,9 +50,9 @@
     "test:surface": "bun tests/integration/run-surface-e2e.ts"
   },
   "devDependencies": {
-    "@earendil-works/pi-coding-agent": "^1.7.0",
-    "@types/node": "^26.6.11",
-    "typescript": "^7.0.2"
+    "@earendil-works/pi-coding-agent": "^1.12.0",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
   },
   "peerDependencies": {
     "@earendil-works/pi-coding-agent": "*"

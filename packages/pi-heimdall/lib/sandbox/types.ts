@@ -19,7 +19,9 @@ export interface SandboxPolicyFragment {
 	network?: SandboxNetworkPolicy;
 	proc?: SandboxProcPolicy;
 	env?: SandboxEnvPolicy;
-	filesystem?: SandboxFilesystemPolicy;
+	filesystem?: SandboxFilesystemPolicy & {
+		grants?: Record<string, "read" | "write">;
+	};
 	/** Mount SSH agent sockets when Linux isolation is used. */
 	sshAgent?: boolean;
 	/** Mount GnuPG agent, keyboxd, and dirmngr sockets when Linux isolation is used. */
@@ -28,7 +30,9 @@ export interface SandboxPolicyFragment {
 	ageAgent?: boolean;
 }
 
-export interface SandboxConfig extends SandboxPolicyFragment {
+export interface SandboxConfig
+	extends Omit<SandboxPolicyFragment, "filesystem"> {
+	filesystem?: SandboxFilesystemPolicy;
 	/** Pi-local toggle. Not part of the native heimdall-sandbox policy. */
 	enabled?: boolean;
 	/** Pi-local path to the native heimdall-sandbox binary. Not forwarded to policy. */

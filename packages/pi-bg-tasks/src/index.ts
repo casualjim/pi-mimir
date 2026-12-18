@@ -97,7 +97,7 @@ export default async function(pi: ExtensionAPI): Promise<void> {
    process.argv,
    Boolean(process.stdin.isTTY)
   );
-  await refreshHeimdallSession(ctx.cwd ?? process.cwd(), pi.getFlag("no-sandbox") === true);
+   await refreshHeimdallSession(ctx.cwd ?? process.cwd(), pi.getFlag("no-sandbox") === true, ctx.sessionManager?.getSessionId?.());
   if (!ownsBash) {
    ctx.ui.notify(
     "@casualjim/pi-bg-tasks: heimdall owns bash; list this extension before heimdall for auto-backgrounding",

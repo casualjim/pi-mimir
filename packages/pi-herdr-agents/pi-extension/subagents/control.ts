@@ -44,11 +44,7 @@ export interface ControlDelivery {
 }
 
 export type ControlReceiptState =
-	| "delivered"
-	| "consumed"
-	| "missed"
-	| "timeout"
-	| "failed";
+	"delivered" | "consumed" | "missed" | "timeout" | "failed";
 
 export interface ControlReceipt {
 	deliveryId: string;

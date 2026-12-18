@@ -2,11 +2,7 @@ import type { ActivityReadResult, SubagentActivityScope } from "./activity.ts";
 import type { CompletionResult } from "./completion.ts";
 
 export type HerdrAgentStatus =
-	| "idle"
-	| "working"
-	| "blocked"
-	| "done"
-	| "unknown";
+	"idle" | "working" | "blocked" | "done" | "unknown";
 
 export type PaneInspection =
 	| {

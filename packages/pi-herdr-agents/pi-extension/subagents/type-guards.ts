@@ -11,12 +11,7 @@ export type JsonObject = { [key: string]: JsonValue | undefined };
 
 /** A JSON-serializable value, for freeform log/session/telemetry payloads. */
 export type JsonValue =
-	| null
-	| boolean
-	| number
-	| string
-	| JsonValue[]
-	| JsonObject;
+	null | boolean | number | string | JsonValue[] | JsonObject;
 
 export function isString(value: any): value is string {
 	return Object.prototype.toString.call(value) === "[object String]";

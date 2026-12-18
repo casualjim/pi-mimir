@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import type { Event, Goal, Script, Step } from "../lean/ir.ts";
 import { attribute } from "../lean/passes/attribute.ts";
 import { checkTree } from "../lean/passes/check.ts";
